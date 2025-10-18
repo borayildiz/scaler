@@ -4,16 +4,27 @@ Product 1:
 A music teacher mobile app.
 
 - display scales on instruments
-	- include exotic scales and basic makams
-	- user able to select instrument.  for the time being;
-		- guitar
-		- ukulele
-		- bass guitar
-		- piano
-		- note sheet
-		- saz
-		- ud
-	- from selected scale display associated chords
-	- explain the character of the scale. how it sounds
-	- explain the history of the scale if it is available
-	- explain if the selected scale has a strong relation with another scale
+        - include exotic scales and basic makams
+        - user able to select instrument.  for the time being;
+                - guitar
+                - ukulele
+                - bass guitar
+                - piano
+                - note sheet
+                - saz
+                - ud
+        - from selected scale display associated chords
+        - explain the character of the scale. how it sounds
+        - explain the history of the scale if it is available
+        - explain if the selected scale has a strong relation with another scale
+
+Planned Companion Products:
+- Product 2: A desktop composition workstation that imports teaching app scale libraries to seed new compositions, exports chord progressions as reusable templates, and synchronizes lesson plans.
+- Product 3: A collaborative band rehearsal web portal that consumes chord progress data, schedules practice sessions, and pushes performance feedback back to the teaching app.
+- Product 4: A hardware-enabled stage performance assistant that streams live arrangement cues and receives updated scale recommendations from the teacher app.
+
+Shared Data and Integration Contracts:
+- JSON-based Scale Catalog API: Provides canonical representations of scales, modes, and makams, including metadata such as instrument mappings, historical notes, and related scales. All products expose REST endpoints for GET/POST access, and the mobile app publishes updates via webhooks when new content is added.
+- Chord Progression Exchange Format (CPEF): Uses MusicXML envelopes with custom namespaces for rhythmic annotations, allowing the composition workstation to author progressions, the rehearsal portal to annotate performance notes, and the teaching app to incorporate feedback.
+- Rehearsal Session Service: gRPC service definition that manages practice sessions, attendee rosters, and performance metrics. The mobile app subscribes to session updates, while the rehearsal portal and stage assistant push real-time metrics over bidirectional streams.
+- OAuth 2.0 Identity and Permissions Layer: Centralized authentication across products, enabling fine-grained permissions for teachers, students, and performers, and ensuring secure data exchange.
