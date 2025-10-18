@@ -1,0 +1,19 @@
+I want to create business in music industry. The products which I create should be able to interact with each other, should have very nice user interface and extendable.
+
+Product 1:
+A music teacher mobile app.
+
+- display scales on instruments
+	- include exotic scales and basic makams
+	- user able to select instrument.  for the time being;
+		- guitar
+		- ukulele
+		- bass guitar
+		- piano
+		- note sheet
+		- saz
+		- ud
+	- from selected scale display associated chords
+	- explain the character of the scale. how it sounds
+	- explain the history of the scale if it is available
+	- explain if the selected scale has a strong relation with another scale
